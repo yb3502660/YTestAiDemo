@@ -1,0 +1,48 @@
+# 应用配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ytest?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+# MyBatis Plus配置
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# Knife4j配置
+knife4j:
+  # 开启增强模式
+  enable: true
+  # 开启生产环境屏蔽
+  production: false
+  # 基础API文档配置
+  setting:
+    language: zh_cn
+    swagger-model-name: 数据模型
+    enable-version: true
+    enable-footer: true
+    enable-home-custom: true
+    home-custom-content: 这是一个Spring Boot + Knife4j的API文档示例
+    enable-search: true
+    enable-filter-multipart-api-method-type: true

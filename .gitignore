@@ -1,0 +1,40 @@
+# Maven
+target/
+*.class
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+logs/
+*.log
+spring.log
+
+# Configuration
+*.properties
+*.xml.old
+
+# Database
+*.sql
+*.sql.gz
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
