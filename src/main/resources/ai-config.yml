@@ -1,0 +1,123 @@
+# AI配置文件
+# 记录token使用记录和大模型配置
+
+ai:
+  # 大模型配置
+  model:
+    # 当前使用的模型名称
+    name: "Claude 4.6"
+    # 模型ID
+    id: "claude-opus-4-6"
+    # API密钥配置（生产环境建议使用环境变量）
+    api-key: "sk-your-api-key-here"
+    # API基础URL
+    base-url: "https://api.anthropic.com"
+    # 模型版本
+    version: "2023-06-01"
+
+  # 功能配置
+  features:
+    # 是否启用token使用记录
+    token-tracking: true
+    # 是否启用请求日志记录
+    request-logging: true
+    # 是否启用成本计算
+    cost-calculation: true
+    # 会话超时时间（分钟）
+    session-timeout: 60
+
+  # Token使用记录
+  token-usage:
+    # 总使用量
+    total-tokens: 125000
+    # 历史使用记录
+    history:
+      - date: "2026-02-15"
+        requests: 12
+        prompt-tokens: 15000
+        completion-tokens: 8500
+        total-tokens: 23500
+        cost: 0.03525
+      - date: "2026-02-14"
+        requests: 8
+        prompt-tokens: 12000
+        completion-tokens: 7000
+        total-tokens: 19000
+        cost: 0.0285
+      - date: "2026-02-13"
+        requests: 15
+        prompt-tokens: 18000
+        completion-tokens: 9500
+        total-tokens: 27500
+        cost: 0.04125
+      - date: "2026-02-12"
+        requests: 10
+        prompt-tokens: 13000
+        completion-tokens: 8000
+        total-tokens: 21000
+        cost: 0.0315
+
+  # 成本计算配置（美元/1000 tokens）
+  cost-config:
+    prompt-cost: 0.0015
+    completion-cost: 0.002
+
+  # 性能指标
+  performance:
+    average-response-time: "1.2s"
+    success-rate: "98.5%"
+    error-rate: "1.5%"
+
+  # 限制配置
+  limits:
+    # 每日请求限制
+    daily-request-limit: 100
+    # 每日token限制
+    daily-token-limit: 50000
+    # 并发请求限制
+    concurrent-request-limit: 5
+
+  # 使用场景分类
+  usage-scenarios:
+    - name: "代码生成"
+      percentage: 45
+      examples:
+        - "Spring Boot项目结构生成"
+        - "API接口实现"
+        - "数据库查询优化"
+    - name: "文档编写"
+      percentage: 25
+      examples:
+        - "API文档生成"
+        - "README.md编写"
+        - "项目架构说明"
+    - name: "问题解答"
+      percentage: 20
+      examples:
+        - "代码错误修复"
+        - "技术选型建议"
+        - "最佳实践咨询"
+    - name: "其他"
+      percentage: 10
+      examples:
+        - "代码格式化"
+        - "依赖版本检查"
+        - "项目配置优化"
+
+  # 安全配置
+  security:
+    # 是否启用请求验证
+    request-validation: true
+    # 是否启用响应过滤
+    response-filtering: true
+    # 敏感信息检测模式（strict, normal, loose）
+    sensitive-detection-mode: "strict"
+    # 允许的请求来源
+    allowed-origins:
+      - "localhost"
+      - "127.0.0.1"
+
+# 配置文件版本信息
+version: "1.0.0"
+last-modified: "2026-02-16"
+author: "AI Assistant"
